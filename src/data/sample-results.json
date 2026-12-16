@@ -1,0 +1,58 @@
+{
+  "tests": {
+    "migration": 5,
+    "partner": 6,
+    "cohort": 6
+  },
+  "migration": {
+    "ready_issues": 0,
+    "hold_issues": 7
+  },
+  "cohort": [
+    {
+      "window": "Baseline",
+      "eligible": 6,
+      "activated": 3,
+      "incomplete_observation": 0,
+      "no_selection": 1,
+      "no_confirmation": 2,
+      "rate_percent": 50.0,
+      "wilson_95_percent": [
+        18.8,
+        81.2
+      ],
+      "median_completion_minutes": 80.0,
+      "difference_from_first_pp": 0.0
+    },
+    {
+      "window": "Reminder",
+      "eligible": 8,
+      "activated": 6,
+      "incomplete_observation": 0,
+      "no_selection": 1,
+      "no_confirmation": 1,
+      "rate_percent": 75.0,
+      "wilson_95_percent": [
+        40.9,
+        92.9
+      ],
+      "median_completion_minutes": 80.0,
+      "difference_from_first_pp": 25.0
+    },
+    {
+      "window": "Revised reminder",
+      "eligible": 5,
+      "activated": 3,
+      "incomplete_observation": 1,
+      "no_selection": 1,
+      "no_confirmation": 1,
+      "rate_percent": 60.0,
+      "wilson_95_percent": [
+        23.1,
+        88.2
+      ],
+      "median_completion_minutes": 80.0,
+      "difference_from_first_pp": 10.0
+    }
+  ]
+}

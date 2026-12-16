@@ -1,0 +1,22 @@
+{
+  "name": "joshua-herron-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build",
+    "check": "astro check",
+    "preview": "astro preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@astrojs/check": "0.9.12",
+    "@fontsource-variable/eb-garamond": "5.3.1",
+    "@fontsource-variable/source-sans-3": "5.3.2",
+    "astro": "7.5.2",
+    "typescript": "6.0.3"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

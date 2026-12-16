@@ -1,0 +1,22 @@
+---
+import { repoUrl, repositories, u, work } from "../data/portfolio";
+import samples from "../data/sample-results.json";
+interface Props { compact?: boolean; }
+const { compact = false } = Astro.props;
+const caseName = (slug: string) => work.find((item) => item.slug === slug)?.shortName ?? slug;
+const tests = samples.tests as Record<string, number>;
+---
+<ul class:list={["repo-list", { "repo-compact": compact }]} role="list">
+  {repositories.map((repo) => {
+    const url = repoUrl(repo.name);
+    return (
+      <li>
+        <p class="repo-name"><code>{repo.name}</code></p>
+        <h3>{compact ? <a href={u("/technical-work/#" + repo.id)}>{repo.title}</a> : repo.title}</h3>
+        <p>{repo.summary}</p>
+        <p class="repo-meta">{repo.language.replaceAll(" · ", "\u00a0· ")}&nbsp;· {tests[repo.id]}&nbsp;automated tests&nbsp;· Related case: <a href={u("/work/" + repo.related + "/")}>{caseName(repo.related)}</a></p>
+        {compact && url && <p class="repo-links"><a class="text-link" href={url}>Source on GitHub <span aria-hidden="true">↗</span></a></p>}
+      </li>
+    );
+  })}
+</ul>

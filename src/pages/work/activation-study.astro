@@ -1,0 +1,67 @@
+---
+import CaseFrame from "../../components/CaseFrame.astro";
+import ActivationResults from "../../components/ActivationResults.astro";
+import { approved, u, work } from "../../data/portfolio";
+const facts: [string, string][] = [
+  ["Course", "ISYE 4902 Senior Design, Kennesaw State University. Solo project."],
+  ["Data", "Actual user-level exports from Skincentric’s scan-to-plan workflow"],
+  ["Methods", "p-chart with variable limits · two-proportion z-tests · failure-reason Pareto · Python"],
+  ["Windows", "Three, from February 18 to April 3, 2026"],
+];
+---
+<CaseFrame item={work[2]} facts={facts}>
+  <Fragment slot="intro">For my solo senior design project, I measured how many new Skincentric users reached a useful first result, using the product’s actual data. The metric, the design of both product changes, the calculations and the conclusions were mine.</Fragment>
+
+  <section class="measurement-definition" aria-labelledby="metric">
+    <p class="eyebrow">Measurement rule</p>
+    <h2 id="metric">Activation meant a first scan and a generated plan.</h2>
+    <p>Both had to happen within 24 hours of first opening the app. A scan alone didn’t count, because the plan was what made the scan useful. Defining it this way put the app’s front end and the backend that generated plans inside the same measure.</p>
+  </section>
+
+  {approved.ksuAggregateResults ? (
+    <section class="case-body" aria-labelledby="results">
+      <h2 id="results">What happened across the three windows</h2>
+      <p class="section-intro">The first change was a reminder shown two minutes after a new user opened the app. The second added a prompt right after the scan and a retry when plan generation failed. I kept the windows separate so each one reflected a single version of the flow.</p>
+      <ActivationResults />
+      <div class="case-split results-reading">
+        <div>
+          <h3>Reading it</h3>
+          <p>Activation went from 2 of 17 new users to 17 of 29 after the first change. After the second it was 11 of 18, 2.5 points above the window before (z = 0.17, p = 0.87). With groups of 29 and 18, a gap that size is well within ordinary sampling variation. The data don’t show an additional improvement from the second change, and they don’t rule one out either: a 95% interval for the difference, calculated from the counts, runs from about −26 to +31 points.</p>
+          <p>The second change was aimed at the handoff from scan to plan, so I judged it on that step as well as on the overall rate.</p>
+          <p>Timing showed something the rate didn’t. Users who activated in the last window took longer to get there, so the monitoring plan I proposed tracks completion time and failure reasons next to the rate.</p>
+        </div>
+        <aside class="case-summary" aria-label="Limits of the study">
+          <strong>What these numbers can’t tell you</strong>
+          <p>These were short, consecutive windows, not a randomized test, and other things about the product could have changed between them. The groups are small. The results describe what happened in each window. They don’t isolate what either change caused.</p>
+        </aside>
+      </div>
+    </section>
+  ) : (
+    <section class="case-body" aria-labelledby="windows">
+      <h2 id="windows">Three observation windows</h2>
+      <table class="rule-table">
+        <thead><tr><th scope="col">Window</th><th scope="col">Change and observation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Baseline</th><td>Measured how often new users completed both steps in the original flow.</td></tr>
+          <tr><th scope="row">After change 1</th><td>A reminder two minutes after first open. The share of new users who activated was much higher in the following window.</td></tr>
+          <tr><th scope="row">After change 2</th><td>A prompt right after the scan and a retry path for plan generation. The rate stayed close to the first post-change window, and users who activated took longer to get there.</td></tr>
+        </tbody>
+      </table>
+      <p class="figure-caption">The windows were short and consecutive, and the groups were small. The study describes what happened in each window rather than isolating what either change caused.</p>
+    </section>
+  )}
+
+  <div class="case-body case-split">
+    <section aria-labelledby="method">
+      <h2 id="method">How I analyzed it</h2>
+      <p>Each new user either activated or didn’t, so the main chart was a p-chart for proportions. The number of new users changed from day to day, so the control limits changed with it:</p>
+      <p class="formula"><span aria-hidden="true">UCL<sub>t</sub> = p̄ + 3 √( p̄ (1 − p̄) / n<sub>t</sub> )</span><span class="visually-hidden">The upper control limit for day t equals p-bar plus three times the square root of p-bar times one minus p-bar, divided by n sub t.</span></p>
+      <p>I used the baseline window to set the limits and then checked the later windows against them. Two-proportion z-tests compared the overall rates. For the users who didn’t activate, I grouped the recorded reasons to see where the flow was failing: no scan at all, a scan with no plan, or an uncoded failure.</p>
+    </section>
+    <aside class="case-summary" aria-label="Monitoring recommendation">
+      <strong>Watch the handoff as well as the rate</strong>
+      <p>I recommended tracking activation, completion time and failure reasons together. A steady rate can hide slower completion or a shift in where people get stuck.</p>
+    </aside>
+  </div>
+  <p class="sample-callout"><a class="text-link" href={u("/technical-work/#cohort")}>Run a cohort analysis on synthetic data <span aria-hidden="true">→</span></a><span>A separate demonstration with invented events. It isn’t the study’s data or code.</span></p>
+</CaseFrame>

@@ -1,0 +1,41 @@
+---
+// Aggregate results from the final Spring 2026 report (window table and section 5.3).
+// Wilson intervals were computed from the reported counts for this exhibit.
+const windows = [
+  { name: "Baseline", detail: "Feb 18–27 · original flow", x: 2, n: 17, rate: 11.8, lo: 3.3, hi: 34.3 },
+  { name: "After change 1", detail: "Feb 28–Mar 9 · two-minute reminder", x: 17, n: 29, rate: 58.6, lo: 40.7, hi: 74.5 },
+  { name: "After change 2", detail: "Mar 24–Apr 3 · post-scan prompt and retry", x: 11, n: 18, rate: 61.1, lo: 38.6, hi: 79.7 },
+];
+const tests = [
+  { pair: "Baseline → change 1", diff: "+46.9", z: "3.12", p: "0.0018" },
+  { pair: "Baseline → change 2", diff: "+49.3", z: "3.02", p: "0.0025" },
+  { pair: "Change 1 → change 2", diff: "+2.5", z: "0.17", p: "0.87" },
+];
+---
+<figure class="results" aria-labelledby="results-caption">
+  <figcaption id="results-caption"><span class="eyebrow">Historical results · actual product data</span><strong>Share of new users who activated, by observation window</strong></figcaption>
+  <div class="ab-chart">
+    {windows.map((w) => (
+      <div class="ab-row">
+        <div class="ab-label"><strong>{w.name}</strong><span>{w.detail}</span></div>
+        <div class="ab-plot" role="img" aria-label={`${w.name}: ${w.x} of ${w.n} new users activated, ${w.rate} percent. 95 percent interval ${w.lo} to ${w.hi} percent.`} title={`${w.x} of ${w.n} activated · ${w.rate}% · 95% interval ${w.lo}–${w.hi}%`}>
+          <span class="ab-bar" style={`width:${w.rate}%`}></span>
+          <span class="ab-ci" style={`left:${w.lo}%;width:${(w.hi - w.lo).toFixed(1)}%`}></span>
+          <span class="ab-value" style={`left:calc(${w.hi}% + .55rem)`}>{w.rate}%<small>{w.x} of {w.n}</small></span>
+        </div>
+      </div>
+    ))}
+    <div class="ab-row ab-axis" aria-hidden="true">
+      <div></div>
+      <div class="ab-ticks"><span style="left:0">0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></div>
+    </div>
+  </div>
+  <p class="figure-caption">Bars show the observed rate. The thin lines are 95% Wilson intervals, which I calculated from the report’s counts for this page. Mar 10–23 falls between the second and third windows and wasn’t measured.</p>
+  <table class="rule-table results-table">
+    <caption>Comparisons reported in the study</caption>
+    <thead><tr><th scope="col">Windows compared</th><th scope="col">Difference</th><th scope="col">Two-proportion z-test</th></tr></thead>
+    <tbody>
+      {tests.map((t) => <tr><th scope="row">{t.pair}</th><td>{t.diff} points</td><td>z = {t.z}, p = {t.p}</td></tr>)}
+    </tbody>
+  </table>
+</figure>
