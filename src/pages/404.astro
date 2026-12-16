@@ -1,0 +1,16 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { u } from "../data/portfolio";
+---
+<Layout title="Page not found" description="This page doesn’t exist. Choose a case study or return to the homepage." noindex>
+  <section class="shell simple-page">
+    <header class="page-head">
+      <h1>Page not found</h1>
+      <p class="lede">There’s nothing at this address. The work and contact details are a click away.</p>
+    </header>
+    <div class="hero-actions">
+      <a class="button" href={u("/work/")}>Selected work <span aria-hidden="true">→</span></a>
+      <a class="text-link" href={u("/")}>Homepage <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Layout>

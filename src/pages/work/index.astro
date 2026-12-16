@@ -1,0 +1,23 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import WorkIndex from "../../components/WorkIndex.astro";
+import RepoList from "../../components/RepoList.astro";
+import { u } from "../../data/portfolio";
+---
+<Layout title="Selected work" description="Four case studies: a client website migration, a SaaS partner program, a statistical activation study and an enterprise reporting prototype.">
+  <div class="shell simple-page">
+    <header class="page-head">
+      <h1>Selected work</h1>
+      <p class="lede">Client implementation, product operations, applied statistics and systems design. Each case says what I was responsible for and what the evidence shows.</p>
+    </header>
+    <WorkIndex headingLevel="h2" />
+    <section class="home-code" aria-labelledby="code-heading">
+      <div class="section-head">
+        <h2 id="code-heading">Code samples</h2>
+        <p>Three runnable repositories with fictional data, written to show the technical side of the first three cases.</p>
+      </div>
+      <RepoList compact />
+      <p class="section-end"><a class="text-link" href={u("/technical-work/")}>Setup, results and an interactive example <span aria-hidden="true">→</span></a></p>
+    </section>
+  </div>
+</Layout>

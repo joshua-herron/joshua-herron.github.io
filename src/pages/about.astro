@@ -1,0 +1,24 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { profile, u } from "../data/portfolio";
+---
+<Layout title="About" description="How Joshua Herron works across technical implementation and business operations, and the roles he’s looking for.">
+  <section class="shell simple-page">
+    <header class="page-head">
+      <h1>About</h1>
+      <p class="lede">I’m based in Atlanta. Most of my work has sat where a technical system meets the people who depend on it.</p>
+    </header>
+    <div class="simple-content">
+      <p>That has meant different things in different places. For a consulting firm it was a website that still routed old links correctly after a migration. For salons using Skincentric it was a pass their staff could hand a client in seconds, backed by billing rules that didn’t double-count anyone. In a bank branch it’s making sure the transaction is right and the follow-up actually happens.</p>
+      <p>Industrial engineering shaped how I approach this. I try to define what I’m measuring before I change anything, and I’d rather report a small honest result than a large one I can’t defend. The activation study on this site is an example: the first change came with a large jump, the data couldn’t show whether the second added anything, and I said so.</p>
+      <h2>What I’m looking for</h2>
+      <p>Roles in technical implementation, client onboarding, systems analysis, product and business operations, reporting, payments and technical customer success. I’ve owned projects end to end, and I’m just as interested in roles where the job is making an existing system work for the people who use it.</p>
+      <h2>How the work was built</h2>
+      <p>I used AI coding assistants for parts of the implementation and testing in Skincentric and Project Sentinel. The requirements, architecture, technical decisions and validation were mine. The code samples were written with AI assistance in December 2026 to demonstrate problems from the cases, using fictional data.</p>
+      <div class="page-end about-end">
+        <a class="text-link" href={u("/experience/")}>Roles and dates <span aria-hidden="true">→</span></a>
+        <a class="text-link" href={"mailto:" + profile.email}>{profile.email}</a>
+      </div>
+    </div>
+  </section>
+</Layout>

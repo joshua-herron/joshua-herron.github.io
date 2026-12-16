@@ -1,0 +1,95 @@
+---
+import CaseFrame from "../../components/CaseFrame.astro";
+import Shot from "../../components/Shot.astro";
+import { approved, u, work } from "../../data/portfolio";
+const facts: [string, string][] = [
+  ["Role", "Founder. Engineering, partner operations and billing."],
+  ["Team", "Collaborators early on, then solo"],
+  ["Built with", "Flutter and Dart · Firebase Auth and Firestore · Cloud Functions on Node.js · Stripe · GitLab CI/CD"],
+  ["Partners", "Salons and skincare businesses on monthly plans"],
+];
+const access = [
+  ["First redemption of a valid partner pass", "A 30-day Plus pass starts and counts toward the partner’s monthly activations."],
+  ["The client already pays for Plus", "Paid access stays in charge. The pass doesn’t create a second grant."],
+  ["The code is invalid or already used", "The app explains the problem and lets the person try again."],
+  ["A pass or paid period reaches its end", "Access ends at the recorded expiry time."],
+  ["A purchase is refunded", "Refunded access isn’t treated as an active paid period."],
+  ["Stripe reports a failed payment or a cancellation", "The webhook updates the stored subscription, and access follows it."],
+];
+---
+<CaseFrame item={work[1]} facts={facts}>
+  <Fragment slot="intro">Skincentric was a student-led startup with an iOS skincare app and a paid program for salons and other skincare businesses. Early on I worked with collaborators. Later I ran it alone, and product development, engineering, partner sales and onboarding, billing and reporting were all mine.</Fragment>
+
+  {approved.skincentricProductImages && (
+    <Shot file="skincentric-partner-steps.webp" width={1280} height={560} variant="page" eager
+      alt="Skincentric partner page section titled 'A premium client perk your team can offer in seconds', with four steps: client finishes their service, your team shares the QR code, client unlocks 30 days of Skincentric Plus, Skincentric keeps your brand top-of-mind."
+      label="The partner pitch, as partners saw it"
+      caption="Section of the Skincentric partner page, captured June 2026. Pricing and the page’s industry statistics are left out." />
+  )}
+
+  <section class="case-body" aria-labelledby="golive">
+    <h2 id="golive">Taking a partner live</h2>
+    <ol class="workflow workflow-four" role="list">
+      <li><strong>Sign and configure</strong><span>I signed partners to monthly plans, then turned each one’s services, hours and locations into the configuration behind its listing and partner page.</span></li>
+      <li><strong>Prepare the staff</strong><span>Branded QR materials and staff guidance, so someone at checkout could offer the pass without a skincare consultation.</span></li>
+      <li><strong>Activate the client</strong><span>The client scanned the partner’s QR code or entered a pass code in the app and got 30 days of Plus.</span></li>
+      <li><strong>Support and report</strong><span>I handled enrollment, access and billing questions, tracked activation and usage, and reconciled payouts.</span></li>
+    </ol>
+  </section>
+
+  <section class="case-body" aria-labelledby="architecture">
+    <h2 id="architecture">How the pieces connected</h2>
+    <p class="section-intro">A pass redemption touched every layer: the app, a server-side function, the records in Firestore and, when the person already had a paid plan, the subscription state Stripe had reported.</p>
+    <figure class="sysmap sysmap-skin" aria-labelledby="skin-arch">
+      <figcaption id="skin-arch">Partner activation and billing <span>Simplified from the July 2026 code</span></figcaption>
+      <div class="sys-grid">
+        <div class="node" style="grid-area:a"><strong>Partner staff and clients</strong><em>At checkout</em><span>QR code on a counter card or a pass code</span></div>
+        <div class="edge" style="grid-area:e1"><span>scan or enter code</span></div>
+        <div class="node" style="grid-area:b"><strong>iOS app</strong><em>Flutter · Dart</em><span>Sign-in, scans, routines, Plus upgrade, pass redemption</span></div>
+        <div class="edge" style="grid-area:e2"><span>authenticated function calls</span></div>
+        <div class="node node-key" style="grid-area:c"><strong>Cloud Functions</strong><em>Node.js · Express</em><span>Claim and expire passes, issue codes and QR images, resolve access, build partner reports, receive Stripe webhooks</span></div>
+        <div class="edge" style="grid-area:e3"><span>read and write records</span></div>
+        <div class="node" style="grid-area:d"><strong>Firebase</strong><em>Auth · Firestore</em><span>Identity, and partner, pass, entitlement and event records</span></div>
+        <div class="edge edge-v" style="grid-area:e4"><span>checkout sessions out, webhook events in</span></div>
+        <div class="node" style="grid-area:s"><strong>Stripe</strong><em>Checkout · subscriptions · invoices</em><span>Subscription created, updated or deleted. Invoice paid or failed.</span></div>
+      </div>
+      <p class="figure-caption">App Check, file storage and the coaching features are left out. Mobile releases went through GitLab CI/CD.</p>
+    </figure>
+  </section>
+
+  <div class="case-body case-split">
+    <section aria-labelledby="access">
+      <h2 id="access">Deciding what access someone has</h2>
+      <p>The hard cases were people who arrived by more than one route. A salon client might redeem a partner pass after already subscribing on their own. The paid plan had to stay in charge, and the app had to say so instead of quietly adding a second grant that would also inflate the partner’s activation count.</p>
+      <table class="rule-table">
+        <caption>Access cases covered by the project’s tests, July 2026</caption>
+        <thead><tr><th scope="col">Situation</th><th scope="col">What the system does</th></tr></thead>
+        <tbody>{access.map(([situation, result]) => <tr><th scope="row">{situation}</th><td>{result}</td></tr>)}</tbody>
+      </table>
+      <p><a class="text-link" href={u("/technical-work/#partner")}>Try the access rules in a fictional example <span aria-hidden="true">→</span></a></p>
+    </section>
+    {approved.skincentricProductImages
+      ? <div class="phones">
+          <Shot file="skincentric-app-home.webp" width={645} height={1398} variant="phone" alt="Skincentric app home screen with a prompt to check your skin today, a Start scan button, the current routine and an Ask Skin Coach panel." />
+          <Shot file="skincentric-app-routine.webp" width={645} height={1398} variant="phone" alt="Skincentric routine screen titled Calm and Protect Routine, with daily progress at 50 percent and four steps, two checked off." />
+          <p class="figure-caption phones-caption">The iOS app, from its July 2026 App Store screenshots.</p>
+        </div>
+      : <aside class="case-summary" aria-label="Product scope">
+          <strong>What the app did for clients</strong>
+          <p>Clients scanned their skin, got a routine built around their goals and tracked progress over time. Plus unlocked more scans, coaching and history. The partner pass was a 30-day way in.</p>
+        </aside>}
+  </div>
+
+  <section class="case-body case-split" aria-labelledby="reporting">
+    <div>
+      <h2 id="reporting">Money and reporting</h2>
+      <p>I used reports to follow enrollment and usage for each partner and to compare subscription activity with what Stripe paid out. When settlement totals didn’t match, I traced the gap to payout timing, fees and an overlapping subscription.</p>
+      <p>The backend could generate a welcome packet and a monthly usage report from each partner’s configuration. Sending them automatically was still unfinished in the July 2026 code. On the consumer side, I ran product demonstrations at 11 college campuses.</p>
+    </div>
+    <aside class="case-summary" aria-label="Related study">
+      <strong>Measuring activation in the app</strong>
+      <p>How many new users reached a useful first result became the subject of my senior design study at Kennesaw State.</p>
+      <p class="figure-caption"><a class="text-link" href={u("/work/activation-study/")}>Read the activation study <span aria-hidden="true">→</span></a></p>
+    </aside>
+  </section>
+</CaseFrame>

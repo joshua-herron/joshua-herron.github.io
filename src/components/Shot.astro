@@ -1,0 +1,24 @@
+---
+import { u } from "../data/portfolio";
+interface Props {
+  file: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption?: string;
+  label?: string;
+  variant?: "screen" | "phone" | "page";
+  eager?: boolean;
+  zoom?: boolean;
+}
+const { file, width, height, alt, caption, label, variant = "screen", eager = false, zoom = false } = Astro.props;
+const src = u("/media/" + file);
+---
+<figure class:list={["shot", "shot-" + variant]}>
+  <div class="shot-frame">
+    {zoom
+      ? <a class="shot-zoom" href={src} title="Open full size"><img src={src} width={width} height={height} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" /></a>
+      : <img src={src} width={width} height={height} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" />}
+  </div>
+  {(label || caption) && <figcaption>{label && <strong>{label}</strong>}{caption && <span>{caption}</span>}</figcaption>}
+</figure>

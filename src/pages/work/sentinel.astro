@@ -1,0 +1,86 @@
+---
+import CaseFrame from "../../components/CaseFrame.astro";
+import Shot from "../../components/Shot.astro";
+import { approved, work } from "../../data/portfolio";
+const facts: [string, string][] = [
+  ["Role", "Architect and sole developer"],
+  ["Built with", "React and TypeScript · C# on .NET with ASP.NET Core and EF Core · PostgreSQL"],
+  ["Testing", "xUnit integration tests on disposable PostgreSQL · Playwright browser runs"],
+  ["Status", "Working local prototype. The proposed pilot wasn’t signed."],
+];
+const screens = [
+  ["sentinel-returned.webp", "1 · Returned with a reason", "The supervisor sends the report back. The note reaches the officer and stays out of the client’s copy.", "Report review screen showing an incident report marked Returned for correction, with the supervisor note 'Include the final check time' and the statement that it is not part of the client report."],
+  ["sentinel-approved.webp", "2 · Approved and locked", "After re-authenticating, the supervisor approves. Version 1 becomes read-only and records who approved it and when.", "Report review screen with a confirmation that the report was approved and locked, a v1 Approved version badge and the approver's name and time."],
+  ["sentinel-version-2.webp", "3 · A correction becomes version 2", "A later fix doesn’t touch the approved version. Version 2 waits for review with the reason for the change.", "Report review screen showing version history with v1 Approved and v2 Awaiting review, and a correction note explaining a changed maintenance time."],
+  ["sentinel-audit.webp", "4 · The audit trail", "Each draft save, submission, return and approval is logged with the person and time. Report text stays out of the log.", "Security audit table listing report events with time, outcome, action, actor and a summary, including returned, submitted and approved."],
+];
+const ladder = [
+  ["Prototype built", "Done", "August and September 2026"],
+  ["Local validation", "Done", "Browser runs at three phone widths with no runtime errors. Integration tests against disposable PostgreSQL databases."],
+  ["Acceptance criteria", "Written", "Separate checklists for what could be verified locally and what needed the customer’s own devices and sign-off"],
+  ["Pilot agreement", "Not signed", "Proposed with a defined scope"],
+  ["Customer acceptance and production use", "Not reached", "No customer testing, deployment or live data"],
+];
+---
+<CaseFrame item={work[3]} facts={facts}>
+  <Fragment slot="intro">Project Sentinel was an incident reporting system for a security services company, built as a working prototype for a proposed pilot. I was responsible for the requirements, architecture, development, technical decisions and validation, and the client trusted me to make project decisions on its behalf. The core problem was simple to state: a supervisor has to be able to send a report back for correction and still prove which version was approved.</Fragment>
+
+  {approved.sentinelPrototypeScreens && (
+    <section class="case-body" aria-labelledby="screens">
+      <h2 id="screens">One report through review</h2>
+      <div class="screens">
+        {screens.map(([file, label, caption, alt], i) => <Shot file={file} width={1600} height={900} alt={alt} label={label} caption={caption} eager={i === 0} zoom />)}
+      </div>
+      <p class="figure-caption">Select a screen to see it at full size. Recorded locally from the prototype in synthetic-data mode, September 2026. The company, sites and people are fictional. The banner calling the product a pilot is part of its interface text. No pilot ran.</p>
+    </section>
+  )}
+
+  <div class:list={["sentinel-spread", { "case-body": approved.sentinelPrototypeScreens }]}>
+    {!approved.sentinelPrototypeScreens && (
+      <figure class="dark-note revision-diagram">
+        <figcaption>Review and revision</figcaption>
+        <p class="review-entry">Draft submitted for supervisor review</p>
+        <dl class="review-choices">
+          <div><dt>Approve</dt><dd>Re-authenticate, then freeze the accepted version.</dd></div>
+          <div><dt>Return for correction</dt><dd>Give a reason. The author revises and resubmits.</dd></div>
+        </dl>
+        <p class="review-result">A later correction creates a new version. The earlier approval stays in the record.</p>
+      </figure>
+    )}
+    <section aria-labelledby="sentinel-state">
+      <h2 id="sentinel-state">Approval has to hold in storage</h2>
+      <p>Hiding the edit button after approval isn’t enough if the stored record can still change. Approved versions were kept as frozen snapshots, and a correction started a new version with its own review instead of editing the approved one. The archive kept both versions findable, side by side.</p>
+      <p>Supervisor notes on a returned report stayed attached to the draft and out of anything the client would receive, and the audit log recorded who acted and when without copying report text into it.</p>
+    </section>
+  </div>
+
+  <section class="case-body" aria-labelledby="sentinel-arch">
+    <h2 id="sentinel-arch">System design</h2>
+    <figure class="sysmap sysmap-line" aria-labelledby="sentinel-arch-cap">
+      <figcaption id="sentinel-arch-cap">Reporting path <span>Simplified from the September 2026 code</span></figcaption>
+      <div class="sys-grid">
+        <div class="node" style="grid-area:a"><strong>Browser app</strong><em>React · TypeScript</em><span>Officer drafts, supervisor queue, review, archive search and audit view, sized for phones</span></div>
+        <div class="edge" style="grid-area:e1"><span>HTTPS, defined by OpenAPI contracts</span></div>
+        <div class="node node-key" style="grid-area:b"><strong>API</strong><em>C# · ASP.NET Core</em><span>Report states, permissions, versioning and audit events. Approval requires re-authentication.</span></div>
+        <div class="edge" style="grid-area:e2"><span>transactions through EF Core</span></div>
+        <div class="node" style="grid-area:c"><strong>PostgreSQL</strong><em>Row-level security</em><span>Report versions, approvals and audit events, isolated per company</span></div>
+        <div class="edge" style="grid-area:e3"><span>queued through a report outbox</span></div>
+        <div class="node" style="grid-area:d"><strong>Report worker</strong><em>C#</em><span>Renders PDF reports from stored versions</span></div>
+      </div>
+    </figure>
+  </section>
+
+  <section class="case-body" aria-labelledby="validation">
+    <h2 id="validation">How far it got</h2>
+    <p class="section-intro">The prototype worked end to end on my machine. Everything past that point depended on a pilot that was proposed but not signed, so I kept the two lists separate.</p>
+    <ol class="ladder" role="list">
+      {ladder.map(([stage, status, detail]) => (
+        <li class:list={{ reached: status === "Done" || status === "Written" }}>
+          <strong>{stage}</strong>
+          <span class="ladder-status">{status}</span>
+          <span class="ladder-detail">{detail}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+</CaseFrame>

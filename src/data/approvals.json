@@ -1,0 +1,29 @@
+{
+  "note": "Publication decisions that belong to Joshua. An item renders only when approved is true. Media files for an approved item must be in public/media/. Files for an unapproved item must not be there; the build fails if they are.",
+  "items": {
+    "ksuAggregateResults": {
+      "approved": true,
+      "files": []
+    },
+    "sentinelPrototypeScreens": {
+      "approved": true,
+      "files": [
+        "sentinel-returned.webp",
+        "sentinel-approved.webp",
+        "sentinel-version-2.webp",
+        "sentinel-audit.webp"
+      ]
+    },
+    "skincentricProductImages": {
+      "approved": true,
+      "files": [
+        "skincentric-partner-steps.webp",
+        "skincentric-app-home.webp",
+        "skincentric-app-routine.webp"
+      ]
+    }
+  },
+  "github": {
+    "user": "joshua-herron"
+  }
+}

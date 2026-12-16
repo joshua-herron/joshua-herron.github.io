@@ -1,0 +1,91 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { profile, repoUrl, repositories, u } from "../data/portfolio";
+import samples from "../data/sample-results.json";
+const labels = ["Baseline", "Reminder", "Revised reminder"];
+const repo = Object.fromEntries(repositories.map((r) => [r.id, r]));
+const tests = samples.tests as Record<string, number>;
+---
+<Layout title="Code samples" description="Three runnable code samples: migration route QA in Node.js, partner access rules in Node.js and a reproducible cohort analysis in Python and SQLite.">
+  <div class="shell simple-page">
+    <header class="page-head">
+      <h1>Code samples</h1>
+      <p class="lede">Three small repositories, each rebuilding one technical problem from a case. They use fictional data, need no third-party packages and come with tests you can run.</p>
+    </header>
+    <p class="page-note">They demonstrate problems from the cases and aren’t the original project code or data.{profile.github && <Fragment> All three are on <a href={profile.github} rel="me noopener">GitHub</a>.</Fragment>}</p>
+    <nav class="inline-nav" aria-label="Samples"><a class="text-link" href="#migration">Route QA</a><a class="text-link" href="#partner">Partner access</a><a class="text-link" href="#cohort">Activation analysis</a></nav>
+
+    <section class="sample" id="migration" aria-labelledby="migration-title">
+      <p class="eyebrow">Related case · <a href={u("/work/website-migration/")}>Website migration</a></p>
+      <h2 id="migration-title">Migration readiness checks</h2>
+      <p class="sample-meta"><code>{repo.migration.name}</code>&nbsp;· {repo.migration.language}&nbsp;· {tests.migration}&nbsp;tests</p>
+      <p>Before a site moves, every old address needs a decision: keep it, redirect it or retire it on purpose. The checker reads a migration plan for a fictional arts center and follows each redirect to its final page. It holds the release if it finds a chain, a cycle, a missing destination, a sitemap entry that isn’t a canonical page, a navigation link that points at a redirect instead of a kept page, or a legacy route nobody decided on.</p>
+      <dl class="facts sample-facts">
+        <div><dt>Candidate plan</dt><dd>Hold · {samples.migration.hold_issues} issues to resolve, exit code 1</dd></div>
+        <div><dt>Corrected plan</dt><dd>Ready · {samples.migration.ready_issues} issues, exit code 0</dd></div>
+      </dl>
+      <pre class="commands" tabindex="0" role="region" aria-label="Commands to run the migration checker"><code>npm test
+node src/cli.mjs fixtures/hold.json</code></pre>
+      <div class="sample-actions">
+        {repoUrl(repo.migration.name) && <a class="button" href={repoUrl(repo.migration.name)}>View on GitHub <span aria-hidden="true">↗</span></a>}
+        <a class:list={[repoUrl(repo.migration.name) ? "text-link" : "button"]} href={u("/downloads/migration-readiness-checks.zip")} download>Download source and tests <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="sample" id="partner" aria-labelledby="partner-title">
+      <p class="eyebrow">Related case · <a href={u("/work/skincentric/")}>Skincentric</a></p>
+      <h2 id="partner-title">Partner onboarding and access</h2>
+      <p class="sample-meta"><code>{repo.partner.name}</code>&nbsp;· {repo.partner.language}&nbsp;· {tests.partner}&nbsp;tests</p>
+      <p>A fictional tool library invites members to time-limited sponsored access. Events are replayed in a fixed order, duplicates are ignored and a conflicting reuse of an event ID is rejected. An active paid plan always wins over an invitation, and the monthly report counts each member once no matter how many times they retry.</p>
+      <div class="sample-demo" id="access-preview">
+        <p class="eyebrow">Interactive example · runs the sample’s own rules in your browser</p>
+        <div data-demo-controls hidden>
+          <label for="access-scenario">Choose what happens next</label>
+          <div class="sample-controls">
+            <select id="access-scenario">
+              <option value="first">First use at a ready partner</option>
+              <option value="existing">Existing paid coverage</option>
+              <option value="setup">Partner setup incomplete</option>
+              <option value="repeat">Repeat request during access</option>
+            </select>
+            <button type="button" data-run>Evaluate access</button>
+          </div>
+        </div>
+        <div class="sample-result" role="status" aria-live="polite" aria-atomic="true">
+          <p><strong data-result>Sponsored access granted.</strong></p>
+          <p data-detail>This invitation grants time-limited access. Unique sponsored activations in this window: 1.</p>
+        </div>
+        <noscript><p>The example needs JavaScript. The same rules run from the downloadable source.</p></noscript>
+      </div>
+      <script is:inline type="module" src={u("/samples/partner-preview.mjs")}></script>
+      <pre class="commands" tabindex="0" role="region" aria-label="Commands to run the partner workflow"><code>npm test
+node src/cli.mjs fixtures/november.json</code></pre>
+      <div class="sample-actions">
+        {repoUrl(repo.partner.name) && <a class="button" href={repoUrl(repo.partner.name)}>View on GitHub <span aria-hidden="true">↗</span></a>}
+        <a class:list={[repoUrl(repo.partner.name) ? "text-link" : "button"]} href={u("/downloads/partner-onboarding-workflow.zip")} download>Download source and tests <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="sample" id="cohort" aria-labelledby="cohort-title">
+      <p class="eyebrow">Related case · <a href={u("/work/activation-study/")}>KSU senior design</a></p>
+      <h2 id="cohort-title">Reproducible activation analysis</h2>
+      <p class="sample-meta"><code>{repo.cohort.name}</code>&nbsp;· {repo.cohort.language}&nbsp;· {tests.cohort}&nbsp;tests</p>
+      <p>Invented events from an appointment service go into an in-memory SQLite database. Each person joins the cohort of their first start, and activation means choosing a time slot and then confirming it within six hours. People whose six hours weren’t over when the data ended are left out rather than counted as failures.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Synthetic analysis results">
+      <table class="rule-table sample-table">
+        <caption>Output for the synthetic fixture. These are not the KSU study’s results.</caption>
+        <thead><tr><th scope="col">Window</th><th scope="col">Eligible</th><th scope="col">Activated</th><th scope="col">Rate</th><th scope="col">95% interval</th></tr></thead>
+        <tbody>
+          {samples.cohort.map((row, i) => <tr><th scope="row">{labels[i]}</th><td>{row.eligible}</td><td>{row.activated}</td><td>{row.rate_percent?.toFixed(1)}%</td><td>{row.wilson_95_percent?.[0]}–{row.wilson_95_percent?.[1]}%</td></tr>)}
+        </tbody>
+      </table>
+      </div>
+      <pre class="commands" tabindex="0" role="region" aria-label="Commands to run the activation analysis"><code>python3 -m unittest -v
+python3 analyze.py fixtures/appointments.csv fixtures/windows.json</code></pre>
+      <div class="sample-actions">
+        {repoUrl(repo.cohort.name) && <a class="button" href={repoUrl(repo.cohort.name)}>View on GitHub <span aria-hidden="true">↗</span></a>}
+        <a class:list={[repoUrl(repo.cohort.name) ? "text-link" : "button"]} href={u("/downloads/activation-analysis.zip")} download>Download analysis and tests <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+  </div>
+</Layout>

@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { u, work, type Work } from "../data/portfolio";
+interface Props {
+  item: Work;
+  facts: [string, string][];
+}
+const { item, facts } = Astro.props;
+const position = work.indexOf(item);
+const next = work[position + 1];
+---
+<Layout title={item.shortName + " · " + item.shortTitle} description={item.description}>
+  <article class:list={["shell", "case", "case-" + item.slug]}>
+    <div class="case-topline"><a href={u("/work/")}>← Selected work</a><span>{item.dates}</span></div>
+    <header class="case-head">
+      <p class="eyebrow">{item.organization} <span>·</span> {item.type}</p>
+      <h1>{item.title}</h1>
+      <p class="lede"><slot name="intro" /></p>
+    </header>
+    <dl class="fact-strip">
+      {facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
+    <slot />
+    <nav class="case-next" aria-label="Related work">
+      <a class="text-link" href={u("/work/")}>All work <span aria-hidden="true">↗</span></a>
+      {next && <a class="text-link" href={u("/work/" + next.slug + "/")}>Next · {next.shortName} <span aria-hidden="true">→</span></a>}
+      {!next && <a class="text-link" href={u("/experience/")}>Experience <span aria-hidden="true">→</span></a>}
+    </nav>
+  </article>
+</Layout>

@@ -1,0 +1,19 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { profile, u } from "../data/portfolio";
+---
+<Layout title="Contact" description="Email Joshua Herron about technical implementation, operations and client onboarding roles.">
+  <section class="shell simple-page contact-page">
+    <header class="page-head">
+      <h1>Contact</h1>
+      <p class="lede">Email is the best way to reach me about a role or a project.</p>
+    </header>
+    <div class="contact-line"><a href={"mailto:" + profile.email}>{profile.email}</a><p>{profile.location}</p></div>
+    <div class="page-end contact-more">
+      <a class="text-link" href={u("/work/")}>Selected work <span aria-hidden="true">→</span></a>
+      {profile.github
+        ? <a class="text-link" href={profile.github} rel="me noopener">GitHub <span aria-hidden="true">↗</span></a>
+        : <a class="text-link" href={u("/technical-work/")}>Code samples <span aria-hidden="true">→</span></a>}
+    </div>
+  </section>
+</Layout>

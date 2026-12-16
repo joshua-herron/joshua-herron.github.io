@@ -1,0 +1,47 @@
+---
+import { approved, u } from "../data/portfolio";
+interface Props { slug: string; }
+const { slug } = Astro.props;
+const ksu = [
+  { label: "Baseline", rate: 11.8, n: "2 of 17" },
+  { label: "Change 1", rate: 58.6, n: "17 of 29" },
+  { label: "Change 2", rate: 61.1, n: "11 of 18" },
+];
+---
+{slug === "website-migration" && (
+  <div class="thumb thumb-text" aria-hidden="true">
+    <p class="thumb-label">Routing rules · Sept 2025 build</p>
+    <ol class="thumb-routes">
+      <li><span>3 host variants</span><span>one HTTPS host</span></li>
+      <li><span>5 old sitemap paths</span><span>/sitemap.xml</span></li>
+      <li><span>Clean URLs</span><span>static pages</span></li>
+      <li><span>Anything else</span><span>404 page</span></li>
+    </ol>
+  </div>
+)}
+{slug === "skincentric" && (approved.skincentricProductImages
+  ? <div class="thumb thumb-image"><img src={u("/media/skincentric-partner-steps.webp")} width="1280" height="560" alt="" loading="lazy" decoding="async" style="object-position: left center" /><p class="thumb-tag">Partner page, June 2026</p></div>
+  : <div class="thumb thumb-text" aria-hidden="true">
+      <p class="thumb-label">Partner activation</p>
+      <ol class="thumb-chain"><li>Partner setup</li><li>QR or pass code</li><li>30-day Plus pass</li><li>Stripe billing</li><li>Monthly report</li></ol>
+    </div>
+)}
+{slug === "activation-study" && (approved.ksuAggregateResults
+  ? <div class="thumb thumb-text" aria-hidden="true">
+      <p class="thumb-label">Activation by window · actual data</p>
+      <div class="thumb-bars">
+        {ksu.map((row) => <div class="thumb-bar"><span>{row.label}</span><span class="bar-track"><span class="bar-fill" style={`width:${row.rate}%`}></span></span><span>{row.rate}%</span></div>)}
+      </div>
+    </div>
+  : <div class="thumb thumb-text" aria-hidden="true">
+      <p class="thumb-label">Measurement rule</p>
+      <p class="thumb-rule">First scan <span>+</span> generated plan <span>within 24 hours of first open</span></p>
+    </div>
+)}
+{slug === "sentinel" && (approved.sentinelPrototypeScreens
+  ? <div class="thumb thumb-image"><img src={u("/media/sentinel-approved.webp")} width="1600" height="900" alt="" loading="lazy" decoding="async" style="object-position: 62% 30%" /><p class="thumb-tag">Prototype, synthetic data</p></div>
+  : <div class="thumb thumb-text" aria-hidden="true">
+      <p class="thumb-label">Report states</p>
+      <ol class="thumb-chain"><li>Draft</li><li>Returned with a reason</li><li>Resubmitted</li><li>Approved, v1 locked</li><li>Correction, v2</li></ol>
+    </div>
+)}

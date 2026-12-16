@@ -1,0 +1,21 @@
+---
+import { u, work } from "../data/portfolio";
+import WorkThumb from "./WorkThumb.astro";
+interface Props { headingLevel?: "h2" | "h3"; }
+const { headingLevel = "h3" } = Astro.props;
+const Heading = headingLevel;
+---
+<ol class="work-index" role="list">
+  {work.map((item) => (
+    <li>
+      <div class="work-info">
+        <p class="eyebrow">{item.organization} <span>·</span> {item.type}</p>
+        <Heading class="work-title"><a href={u("/work/" + item.slug + "/")}>{item.shortTitle}</a></Heading>
+        <p class="work-desc">{item.description}</p>
+        <p class="work-meta">{item.role}&nbsp;· {item.dates}</p>
+        <p class="work-stack">{item.stack.replaceAll(" · ", "\u00a0· ")}</p>
+      </div>
+      <a class="work-thumb-link" href={u("/work/" + item.slug + "/")} tabindex="-1" aria-hidden="true"><WorkThumb slug={item.slug} /></a>
+    </li>
+  ))}
+</ol>
