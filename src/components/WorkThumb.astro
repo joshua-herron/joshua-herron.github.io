@@ -38,9 +38,8 @@ const ksu = [
       <p class="thumb-rule">First scan <span>+</span> generated plan <span>within 24 hours of first open</span></p>
     </div>
 )}
-{slug === "sentinel" && (approved.sentinelPrototypeScreens
-  ? <div class="thumb thumb-image"><img src={u("/media/sentinel-approved.webp")} width="1600" height="900" alt="" loading="lazy" decoding="async" style="object-position: 62% 30%" /><p class="thumb-tag">Prototype, synthetic data</p></div>
-  : <div class="thumb thumb-text" aria-hidden="true">
+{slug === "sentinel" && (
+  <div class="thumb thumb-text" aria-hidden="true">
       <p class="thumb-label">Report states</p>
       <ol class="thumb-chain"><li>Draft</li><li>Returned with a reason</li><li>Resubmitted</li><li>Approved, v1 locked</li><li>Correction, v2</li></ol>
     </div>

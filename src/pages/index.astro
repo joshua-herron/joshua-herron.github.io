@@ -4,19 +4,19 @@ import WorkIndex from "../components/WorkIndex.astro";
 import RepoList from "../components/RepoList.astro";
 import { profile, u } from "../data/portfolio";
 const background = [
-  ["Software", "Flutter, Firebase, Node.js and Stripe for Skincentric. React, C# and PostgreSQL for Project Sentinel."],
-  ["Client delivery", "A consulting firm’s website, from requirements through DNS, redirects and handoff."],
-  ["Financial services", "Associate Banker at JPMorgan Chase since December 2025."],
-  ["Industrial engineering", "Industrial & Systems Engineering coursework at Kennesaw State. Production control co-op at Kia Georgia."],
+  ["Client engagement", "Outreach, needs discovery, appointments and referrals at JPMorgan Chase. Partner prospecting, pitching and onboarding at Skincentric."],
+  ["Technology", "The app, Stripe billing and backend for Skincentric. A website migration for Nevermore. React, C# and PostgreSQL for Project Sentinel."],
+  ["Business operations", "Partner billing, payout reconciliation and usage reporting. Monthly reports for branch management."],
+  ["Analysis", "A statistical study of product activation at Kennesaw State. Audits and defect tracing as a production control co-op at Kia Georgia."],
 ];
 ---
-<Layout home title="Joshua Herron · Technical implementation and business operations" description="Joshua Herron’s portfolio: client website implementation, a SaaS partner program he built and ran, a statistical activation study and an enterprise reporting prototype.">
+<Layout home title="Joshua Herron · Client engagement, technology and business operations" description="Joshua Herron’s portfolio: partner sales and onboarding for a SaaS platform he built and ran, a client website migration, a statistical activation study and a reporting prototype.">
   <div class="shell">
     <section class="hero" aria-labelledby="home-title">
       <div class="hero-copy">
-        <p class="eyebrow home-eyebrow">Technical implementation <span>&amp;</span> business operations</p>
+        <p class="eyebrow home-eyebrow">Client engagement <span>·</span> Technology <span>·</span> Business operations</p>
         <h1 id="home-title">Joshua<br class="hero-break" /> Herron<span>.</span></h1>
-        <p class="hero-deck">My experience spans software development, client implementation, financial services and industrial engineering. I’ve led technical projects on my own from requirements through delivery, built and operated a SaaS platform, and used statistical process control to measure a product’s first-use activation and test changes to it.</p>
+        <p class="hero-deck">My experience spans client acquisition, relationship management, software development and business operations. I work directly with customers at JPMorgan Chase, pitched and onboarded paying business partners for a SaaS platform I built and ran, and took a client’s website from the first conversation to handoff on my own.</p>
         <div class="hero-actions">
           <a class="button" href="#selected-work">Selected work <span aria-hidden="true">↓</span></a>
           {profile.github
@@ -36,7 +36,7 @@ const background = [
     <section class="selection" id="selected-work" aria-labelledby="selection-heading">
       <div class="section-head">
         <h2 id="selection-heading">Selected work</h2>
-        <p>Four projects, each with its own evidence: routing rules, product screens, results and system design.</p>
+        <p>Four projects, each with what I was responsible for and the evidence behind it.</p>
       </div>
       <WorkIndex />
     </section>
@@ -56,7 +56,7 @@ const background = [
         <div>
           <p class="eyebrow">Current · Dec 2025–present</p>
           <h3><a href={u("/experience/#chase")}>JPMorgan Chase</a></h3>
-          <p>Associate Banker. Transactions and account maintenance, CRM follow-up, digital banking help and monthly reporting for branch management.</p>
+          <p>Associate Banker. Outbound outreach, needs discovery, appointments and referrals, plus account servicing and monthly reporting for branch management.</p>
         </div>
         <div>
           <p class="eyebrow">Co-op · May–Aug 2021</p>

@@ -1,42 +1,36 @@
 ---
 import CaseFrame from "../../components/CaseFrame.astro";
-import Shot from "../../components/Shot.astro";
-import { approved, work } from "../../data/portfolio";
+import { work } from "../../data/portfolio";
 const facts: [string, string][] = [
-  ["Role", "Architect and sole developer"],
+  ["Role", "Requirements, architecture and sole developer"],
   ["Built with", "React and TypeScript · C# on .NET with ASP.NET Core and EF Core · PostgreSQL"],
   ["Testing", "xUnit integration tests on disposable PostgreSQL · Playwright browser runs"],
   ["Status", "Working local prototype. The proposed pilot wasn’t signed."],
-];
-const screens = [
-  ["sentinel-returned.webp", "1 · Returned with a reason", "The supervisor sends the report back. The note reaches the officer and stays out of the client’s copy.", "Report review screen showing an incident report marked Returned for correction, with the supervisor note 'Include the final check time' and the statement that it is not part of the client report."],
-  ["sentinel-approved.webp", "2 · Approved and locked", "After re-authenticating, the supervisor approves. Version 1 becomes read-only and records who approved it and when.", "Report review screen with a confirmation that the report was approved and locked, a v1 Approved version badge and the approver's name and time."],
-  ["sentinel-version-2.webp", "3 · A correction becomes version 2", "A later fix doesn’t touch the approved version. Version 2 waits for review with the reason for the change.", "Report review screen showing version history with v1 Approved and v2 Awaiting review, and a correction note explaining a changed maintenance time."],
-  ["sentinel-audit.webp", "4 · The audit trail", "Each draft save, submission, return and approval is logged with the person and time. Report text stays out of the log.", "Security audit table listing report events with time, outcome, action, actor and a summary, including returned, submitted and approved."],
 ];
 const ladder = [
   ["Prototype built", "Done", "August and September 2026"],
   ["Local validation", "Done", "Browser runs at three phone widths with no runtime errors. Integration tests against disposable PostgreSQL databases."],
   ["Acceptance criteria", "Written", "Separate checklists for what could be verified locally and what needed the customer’s own devices and sign-off"],
-  ["Pilot agreement", "Not signed", "Proposed with a defined scope"],
+  ["Pilot agreement", "Not signed", "Sent to the client with a defined scope"],
   ["Customer acceptance and production use", "Not reached", "No customer testing, deployment or live data"],
 ];
 ---
 <CaseFrame item={work[3]} facts={facts}>
-  <Fragment slot="intro">Project Sentinel was an incident reporting system for a security services company, built as a working prototype for a proposed pilot. I was responsible for the requirements, architecture, development, technical decisions and validation, and the client trusted me to make project decisions on its behalf. The core problem was simple to state: a supervisor has to be able to send a report back for correction and still prove which version was approved.</Fragment>
+  <Fragment slot="intro">Project Sentinel was an incident reporting system I proposed to a security services company as a pilot and built as a working prototype. I worked through the prospective client’s requirements, scoped the pilot and was responsible for the architecture, development, technical decisions and validation. The core problem was simple to state: a supervisor has to be able to send a report back for correction and still prove which version was approved.</Fragment>
 
-  {approved.sentinelPrototypeScreens && (
-    <section class="case-body" aria-labelledby="screens">
-      <h2 id="screens">One report through review</h2>
-      <div class="screens">
-        {screens.map(([file, label, caption, alt], i) => <Shot file={file} width={1600} height={900} alt={alt} label={label} caption={caption} eager={i === 0} zoom />)}
-      </div>
-      <p class="figure-caption">Select a screen to see it at full size. Recorded locally from the prototype in synthetic-data mode, September 2026. The company, sites and people are fictional. The banner calling the product a pilot is part of its interface text. No pilot ran.</p>
-    </section>
-  )}
+  <section class="case-body case-split" aria-labelledby="scoping">
+    <div>
+      <h2 id="scoping">Scoping the pilot with the client</h2>
+      <p>The client wanted more than reporting. Dispatch, radio and other integrations came up as well. I proposed starting with the reporting workflow because it could be proven end to end on its own, while the client’s existing radio and manual dispatch stayed in place as the fallback.</p>
+      <p>I wrote and revised the pilot scope, the data-handling terms and the acceptance criteria, and talked the agreement through with the client.</p>
+    </div>
+    <aside class="case-summary" aria-label="Demonstrations">
+      <strong>Showing it working</strong>
+      <p>I prepared recorded demonstrations that follow one report from draft through return, correction, approval and the audit trail, using fictional data, so the workflow could be reviewed without a live system.</p>
+    </aside>
+  </section>
 
-  <div class:list={["sentinel-spread", { "case-body": approved.sentinelPrototypeScreens }]}>
-    {!approved.sentinelPrototypeScreens && (
+  <div class="sentinel-spread case-body">
       <figure class="dark-note revision-diagram">
         <figcaption>Review and revision</figcaption>
         <p class="review-entry">Draft submitted for supervisor review</p>
@@ -46,7 +40,6 @@ const ladder = [
         </dl>
         <p class="review-result">A later correction creates a new version. The earlier approval stays in the record.</p>
       </figure>
-    )}
     <section aria-labelledby="sentinel-state">
       <h2 id="sentinel-state">Approval has to hold in storage</h2>
       <p>Hiding the edit button after approval isn’t enough if the stored record can still change. Approved versions were kept as frozen snapshots, and a correction started a new version with its own review instead of editing the approved one. The archive kept both versions findable, side by side.</p>

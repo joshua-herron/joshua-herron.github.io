@@ -2,7 +2,7 @@
 import CaseFrame from "../../components/CaseFrame.astro";
 import { u, work } from "../../data/portfolio";
 const facts: [string, string][] = [
-  ["Role", "Website Implementation Lead, remote contract. Sole developer."],
+  ["Role", "Website Implementation Lead, remote contract. Client contact and sole developer."],
   ["Decisions", "Mine, on the client’s behalf, from design through hosting"],
   ["Built with", "HTML, CSS and JavaScript · Netlify · GoDaddy DNS · Google Search Console"],
   ["Scope", "5 service pages, 6 industry pages, a compliance hub and a capabilities statement"],
@@ -16,13 +16,13 @@ const rules = [
 ];
 ---
 <CaseFrame item={work[0]} facts={facts}>
-  <Fragment slot="intro">A crisis and security advisory firm needed a website that explained its advisory services to procurement-minded buyers and gave them a clear way to get in touch. I ran the project by myself, remotely, from the first requirements through development, the move to new hosting, post-launch fixes and handoff.</Fragment>
+  <Fragment slot="intro">Nevermore Crisis &amp; Security Advisors needed a website that explained its advisory services to procurement-minded buyers and gave them a clear way to get in touch. I ran the project by myself, remotely, from the first discovery conversations through development, the move to new hosting, post-launch fixes and handoff.</Fragment>
 
   <div class="case-body case-split">
     <section aria-labelledby="requirements">
       <h2 id="requirements">Requirements before pages</h2>
-      <p>I started with a redesign guide and a keyword-to-page map. The guide organized the site around three things a buyer needs to know: what the firm does, whether it works in their industry and how it handles compliance. Each became its own branch, with service pages, industry pages and a compliance hub. The capabilities statement, the document a procurement reviewer usually asks for, got its own page and download.</p>
-      <p>The firm’s ownership certifications mattered to those buyers, so I worked them into the site’s content alongside the compliance material.</p>
+      <p>I started by working out who the firm was selling to and what those buyers needed to see before they would make contact. In regular remote meetings with the firm’s team I walked through options, recommended a direction and kept track of each round of revisions. That became a redesign guide and a keyword-to-page map. The guide organized the site around three things a buyer needs to know: what the firm does, whether it works in their industry and how it handles compliance. Each became its own branch, with service pages, industry pages and a compliance hub. The capabilities statement, the document a procurement reviewer usually asks for, got its own page and download.</p>
+      <p>The firm’s veteran-led and service-disabled veteran-owned status mattered to those buyers, so I worked it into the site’s content alongside the compliance material.</p>
     </section>
     <section class="case-summary" aria-labelledby="build">
       <h2 id="build" class="summary-title">What I built</h2>
