@@ -3,7 +3,7 @@ import CaseFrame from "../../components/CaseFrame.astro";
 import Shot from "../../components/Shot.astro";
 import { approved, u, work } from "../../data/portfolio";
 const facts: [string, string][] = [
-  ["Role", "Founder. Engineering, partner operations and billing."],
+  ["Role", "Founder. Partner sales, engineering, onboarding and billing."],
   ["Team", "Collaborators early on, then solo"],
   ["Built with", "Flutter and Dart · Firebase Auth and Firestore · Cloud Functions on Node.js · Stripe · GitLab CI/CD"],
   ["Partners", "Salons and skincare businesses on monthly plans"],
@@ -19,6 +19,18 @@ const access = [
 ---
 <CaseFrame item={work[1]} facts={facts}>
   <Fragment slot="intro">Skincentric was a student-led startup with an iOS skincare app and a paid program for salons and other skincare businesses. Early on I worked with collaborators. Later I ran it alone, and product development, engineering, partner sales and onboarding, billing and reporting were all mine.</Fragment>
+
+  <section class="case-body case-split" aria-labelledby="selling">
+    <div>
+      <h2 id="selling">Selling the program</h2>
+      <p>I found and pitched partners myself. The offer had to make sense in a salon’s terms: something staff could hand a client at checkout, with no skincare consultation, that kept the business in front of that client between visits. When a business was interested, I helped it choose the plan that fit its appointment volume, handled the agreement and billing setup, and stayed its point of contact after launch.</p>
+      <p>During the solo period the commercial calls were mine as well: what the partner offer included, how it was billed and which partners needed follow-up. On the consumer side I ran outreach and product demonstrations at 11 college campuses, gathered feedback through customer discovery and a user survey, and presented the product and its roadmap to university and investor audiences.</p>
+    </div>
+    <aside class="case-summary" aria-label="What partners received">
+      <strong>What a partner got</strong>
+      <p>A branded QR code and staff guidance, a 30-day Plus pass to offer clients, a listing in the app and reporting on how many clients activated. I answered their enrollment, access and billing questions directly.</p>
+    </aside>
+  </section>
 
   {approved.skincentricProductImages && (
     <Shot file="skincentric-partner-steps.webp" width={1280} height={560} variant="page" eager
@@ -84,7 +96,7 @@ const access = [
     <div>
       <h2 id="reporting">Money and reporting</h2>
       <p>I used reports to follow enrollment and usage for each partner and to compare subscription activity with what Stripe paid out. When settlement totals didn’t match, I traced the gap to payout timing, fees and an overlapping subscription.</p>
-      <p>The backend could generate a welcome packet and a monthly usage report from each partner’s configuration. Sending them automatically was still unfinished in the July 2026 code. On the consumer side, I ran product demonstrations at 11 college campuses.</p>
+      <p>The backend could generate a welcome packet and a monthly usage report from each partner’s configuration. Sending them automatically was still unfinished in the July 2026 code.</p>
     </div>
     <aside class="case-summary" aria-label="Related study">
       <strong>Measuring activation in the app</strong>
