@@ -4,8 +4,8 @@ interface Props { slug: string; }
 const { slug } = Astro.props;
 const ksu = [
   { label: "Baseline", rate: 11.8, n: "2 of 17" },
-  { label: "Change 1", rate: 58.6, n: "17 of 29" },
-  { label: "Change 2", rate: 61.1, n: "11 of 18" },
+  { label: "Scan reminder", rate: 58.6, n: "17 of 29" },
+  { label: "Prompt + retry", rate: 61.1, n: "11 of 18" },
 ];
 ---
 {slug === "website-migration" && (
@@ -40,7 +40,7 @@ const ksu = [
 )}
 {slug === "sentinel" && (
   <div class="thumb thumb-text" aria-hidden="true">
-      <p class="thumb-label">Report states</p>
-      <ol class="thumb-chain"><li>Draft</li><li>Returned with a reason</li><li>Resubmitted</li><li>Approved, v1 locked</li><li>Correction, v2</li></ol>
-    </div>
+    <p class="thumb-label">Local prototype</p>
+    <p class="thumb-rule">How can a supervisor correct a report and still prove which version was approved?</p>
+  </div>
 )}

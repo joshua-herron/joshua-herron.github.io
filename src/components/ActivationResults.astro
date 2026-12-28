@@ -2,9 +2,9 @@
 // Aggregate results from the final Spring 2026 report (window table and section 5.3).
 // Wilson intervals were computed from the reported counts for this exhibit.
 const windows = [
-  { name: "Baseline", detail: "Feb 18–27 · original flow", x: 2, n: 17, rate: 11.8, lo: 3.3, hi: 34.3 },
-  { name: "After change 1", detail: "Feb 28–Mar 9 · two-minute reminder", x: 17, n: 29, rate: 58.6, lo: 40.7, hi: 74.5 },
-  { name: "After change 2", detail: "Mar 24–Apr 3 · post-scan prompt and retry", x: 11, n: 18, rate: 61.1, lo: 38.6, hi: 79.7 },
+  { name: "Baseline", detail: "Feb 18–27 · Original flow, before either change", x: 2, n: 17, rate: 11.8, lo: 3.3, hi: 34.3 },
+  { name: "After change 1", detail: "Feb 28–Mar 9 · A pop-up prompted users to start a scan if they hadn’t started one after two minutes.", x: 17, n: 29, rate: 58.6, lo: 40.7, hi: 74.5 },
+  { name: "After change 2", detail: "Mar 24–Apr 3 · A prompt after the scan guided users to their plan. Failed plan generation could be retried.", x: 11, n: 18, rate: 61.1, lo: 38.6, hi: 79.7 },
 ];
 const tests = [
   { pair: "Baseline → change 1", diff: "+46.9", z: "3.12", p: "0.0018" },
@@ -13,7 +13,7 @@ const tests = [
 ];
 ---
 <figure class="results" aria-labelledby="results-caption">
-  <figcaption id="results-caption"><span class="eyebrow">Historical results · actual product data</span><strong>Share of new users who activated, by observation window</strong></figcaption>
+  <figcaption id="results-caption"><span class="eyebrow">Historical results · actual product data</span><strong>New users who completed a scan and got a plan within 24 hours</strong></figcaption>
   <div class="ab-chart">
     {windows.map((w) => (
       <div class="ab-row">

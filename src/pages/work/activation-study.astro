@@ -21,18 +21,18 @@ const facts: [string, string][] = [
   {approved.ksuAggregateResults ? (
     <section class="case-body" aria-labelledby="results">
       <h2 id="results">What happened across the three windows</h2>
-      <p class="section-intro">The first change was a reminder shown two minutes after a new user opened the app. The second added a prompt right after the scan and a retry when plan generation failed. I kept the windows separate so each one reflected a single version of the flow.</p>
+      <p class="section-intro">Only two of the first 17 users got a plan within a day. Some never started a scan. Others scanned but never got a plan. I designed a change for each problem and measured new users separately under each version of the app.</p>
       <ActivationResults />
       <div class="case-split results-reading">
         <div>
           <h3>Reading it</h3>
           <p>Activation went from 2 of 17 new users to 17 of 29 after the first change. After the second it was 11 of 18, 2.5 points above the window before (z = 0.17, p = 0.87). With groups of 29 and 18, a gap that size is well within ordinary sampling variation. The data don’t show an additional improvement from the second change, and they don’t rule one out either: a 95% interval for the difference, calculated from the counts, runs from about −26 to +31 points.</p>
-          <p>The second change was aimed at the handoff from scan to plan, so I judged it on that step as well as on the overall rate.</p>
+          <p>I also checked where users stopped. Fewer users in the last window had a scan without a plan, even though the overall rate changed little.</p>
           <p>Timing showed something the rate didn’t. Users who activated in the last window took longer to get there, so the monitoring plan I proposed tracks completion time and failure reasons next to the rate.</p>
         </div>
         <aside class="case-summary" aria-label="Limits of the study">
           <strong>What these numbers can’t tell you</strong>
-          <p>These were short, consecutive windows, not a randomized test, and other things about the product could have changed between them. The groups are small. The results describe what happened in each window. They don’t isolate what either change caused.</p>
+          <p>The groups were small and the observation windows were short. Users weren’t randomly assigned to versions. Other factors could have changed between windows, so I can’t attribute the differences to either intervention alone.</p>
         </aside>
       </div>
     </section>
@@ -43,7 +43,7 @@ const facts: [string, string][] = [
         <thead><tr><th scope="col">Window</th><th scope="col">Change and observation</th></tr></thead>
         <tbody>
           <tr><th scope="row">Baseline</th><td>Measured how often new users completed both steps in the original flow.</td></tr>
-          <tr><th scope="row">After change 1</th><td>A reminder two minutes after first open. The share of new users who activated was much higher in the following window.</td></tr>
+          <tr><th scope="row">After change 1</th><td>A reminder for users who hadn’t started a scan after two minutes. The share of new users who activated was much higher in the following window.</td></tr>
           <tr><th scope="row">After change 2</th><td>A prompt right after the scan and a retry path for plan generation. The rate stayed close to the first post-change window, and users who activated took longer to get there.</td></tr>
         </tbody>
       </table>

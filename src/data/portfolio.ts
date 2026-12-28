@@ -15,54 +15,54 @@ export const profile = {
 
 export const work = [
   {
-    slug: "website-migration",
-    organization: "Nevermore Crisis & Security Advisors",
-    shortName: "Nevermore",
-    title: "Redesigning and migrating a consulting firm’s website",
-    shortTitle: "Client website implementation and migration",
-    type: "Client engagement",
-    dates: "Aug 2025–Jan 2026",
-    role: "Sole developer and project lead",
-    stack: "HTML, CSS, JavaScript · Netlify · DNS · Search Console",
-    description: "I worked out what the firm’s buyers needed, turned it into a site plan, then built and migrated the site myself through hosting, DNS, redirects and handoff. The client left the project decisions to me.",
-  },
-  {
     slug: "skincentric",
     organization: "Skincentric",
     shortName: "Skincentric",
     title: "Building and running a SaaS partner program",
-    shortTitle: "Partner sales, onboarding and product operations",
+    shortTitle: "B2B Sales & SaaS Implementation",
     type: "Student-led startup",
-    dates: "Dec 2023–Sep 2026",
+    dates: "June 2023 – September 2026",
     role: "Founder, partner sales, engineering and operations",
     stack: "Flutter · Firebase · Node.js · Stripe",
-    description: "I pitched, signed and supported salons and skincare businesses, and built the iOS app, Stripe billing and reporting behind the program. Collaborators early on, then solo.",
+    description: "I signed salons and skincare businesses to monthly plans, helped their staff get started and handled billing and support. I also built the iOS app, backend and partner reporting.",
+  },
+  {
+    slug: "website-migration",
+    organization: "Nevermore Crisis & Security Advisors",
+    shortName: "Nevermore Crisis & Security Advisors",
+    title: "Redesigning and migrating a consulting firm’s website",
+    shortTitle: "Client Website Implementation",
+    type: "Client engagement",
+    dates: "August 2025 – January 2026",
+    role: "Sole developer and project lead",
+    stack: "HTML, CSS, JavaScript · Netlify · DNS · Search Console",
+    description: "The firm trusted me to make project decisions on its behalf. I translated buyers’ needs into a redesign, migrated the site, checked redirects and search indexing, and handed it over.",
   },
   {
     slug: "activation-study",
     organization: "Kennesaw State University",
     shortName: "KSU senior design",
     title: "Measuring where new users got stuck",
-    shortTitle: "Data-driven process improvement",
+    shortTitle: "Data-Driven Process Improvement",
     type: "Solo senior design",
     dates: "Spring 2026",
     role: "Sole analyst",
     stack: "Statistical process control · two-proportion tests · Python",
     description: approved.ksuAggregateResults
-      ? "A statistical study of first-use activation using actual product data. Activation went from 2 of 17 new users to 17 of 29 after the first change."
+      ? "I studied how many new users completed a scan and got a plan within 24 hours. Activation rose from 2 of 17 to 17 of 29 after a reminder to start a scan. A post-scan prompt and retry followed."
       : "A statistical study of first-use activation using actual product data, from the metric definition through two product changes and the final analysis.",
   },
   {
     slug: "sentinel",
     organization: "Project Sentinel",
     shortName: "Project Sentinel",
-    title: "A report approval system that keeps the record intact",
-    shortTitle: "Enterprise workflow systems",
+    title: "Reporting & Approval Workflow Prototype",
+    shortTitle: "Reporting & Approval Workflow Prototype",
     type: "Prototype for a proposed pilot",
     dates: "Aug–Sep 2026",
     role: "Requirements, architecture and development",
     stack: "React · TypeScript · C# / .NET · PostgreSQL",
-    description: "I scoped a reporting-first pilot with a prospective security services client and built the prototype: supervisor review, correction and approval, with approved versions locked. The pilot wasn’t signed.",
+    description: "I scoped a pilot with a prospective client and tested the prototype locally. Supervisors could return reports for correction and lock approved versions. The pilot wasn’t signed.",
   },
 ] as const;
 
@@ -75,7 +75,7 @@ export const repositories = [
     title: "Migration readiness checks",
     language: "JavaScript · Node.js",
     related: "website-migration",
-    summary: "Checks a site migration plan before launch: redirect chains and cycles, missing destinations, stale sitemap entries, broken navigation targets and legacy paths nobody decided on.",
+    summary: "Checks that visitors can still reach the right pages after a move. It flags broken redirects, missing pages, stale sitemap entries and old links without a destination.",
   },
   {
     id: "partner",
@@ -83,7 +83,7 @@ export const repositories = [
     title: "Partner onboarding workflow",
     language: "JavaScript · Node.js",
     related: "skincentric",
-    summary: "Replays enrollment and subscription events for partner organizations. Paid access takes precedence over a sponsored invitation, and the monthly report counts each member once.",
+    summary: "Checks which plan a customer can use when a paid subscription and a partner pass overlap. The monthly report counts each member once.",
   },
   {
     id: "cohort",
@@ -91,7 +91,7 @@ export const repositories = [
     title: "Reproducible activation analysis",
     language: "Python · SQLite",
     related: "activation-study",
-    summary: "Assigns users to cohorts by first start, measures a two-step activation inside a fixed window and reports rates with Wilson intervals and the reason each non-activation fell short.",
+    summary: "Measures how many users complete a two-step process on time. It groups users by when they started and shows where each unfinished attempt stopped.",
   },
 ] as const;
 

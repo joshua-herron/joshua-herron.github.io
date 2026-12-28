@@ -17,20 +17,22 @@ const access = [
   ["Stripe reports a failed payment or a cancellation", "The webhook updates the stored subscription, and access follows it."],
 ];
 ---
-<CaseFrame item={work[1]} facts={facts}>
+<CaseFrame item={work[0]} facts={facts}>
   <Fragment slot="intro">Skincentric was a student-led startup with an iOS skincare app and a paid program for salons and other skincare businesses. Early on I worked with collaborators. Later I ran it alone, and product development, engineering, partner sales and onboarding, billing and reporting were all mine.</Fragment>
 
   <section class="case-body case-split" aria-labelledby="selling">
     <div>
       <h2 id="selling">Selling the program</h2>
-      <p>I found and pitched partners myself. The offer had to make sense in a salon’s terms: something staff could hand a client at checkout, with no skincare consultation, that kept the business in front of that client between visits. When a business was interested, I helped it choose the plan that fit its appointment volume, handled the agreement and billing setup, and stayed its point of contact after launch.</p>
-      <p>During the solo period the commercial calls were mine as well: what the partner offer included, how it was billed and which partners needed follow-up. On the consumer side I ran outreach and product demonstrations at 11 college campuses, gathered feedback through customer discovery and a user survey, and presented the product and its roadmap to university and investor audiences.</p>
+      <p>During active prospecting, I reached about 300 cold calls a week to prospective business clients. I followed up with prospective partners, demonstrated the app and showed them how staff could offer a 30-day pass at checkout. A salon could stay in touch with clients between visits without asking staff to give skincare advice.</p>
+      <p>I signed paying partners to monthly subscriptions. I helped each business choose a plan based on appointment volume, handled the agreement and billing setup, and stayed its point of contact after launch.</p>
     </div>
     <aside class="case-summary" aria-label="What partners received">
       <strong>What a partner got</strong>
       <p>A branded QR code and staff guidance, a 30-day Plus pass to offer clients, a listing in the app and reporting on how many clients activated. I answered their enrollment, access and billing questions directly.</p>
     </aside>
   </section>
+
+  <p class="section-intro">I also demonstrated the product on 11 college campuses and gathered feedback through a user survey and conversations with prospective users.</p>
 
   {approved.skincentricProductImages && (
     <Shot file="skincentric-partner-steps.webp" width={1280} height={560} variant="page" eager
@@ -42,7 +44,7 @@ const access = [
   <section class="case-body" aria-labelledby="golive">
     <h2 id="golive">Taking a partner live</h2>
     <ol class="workflow workflow-four" role="list">
-      <li><strong>Sign and configure</strong><span>I signed partners to monthly plans, then turned each one’s services, hours and locations into the configuration behind its listing and partner page.</span></li>
+      <li><strong>Sign and configure</strong><span>I set up each partner’s listing and page with its services, hours and locations.</span></li>
       <li><strong>Prepare the staff</strong><span>Branded QR materials and staff guidance, so someone at checkout could offer the pass without a skincare consultation.</span></li>
       <li><strong>Activate the client</strong><span>The client scanned the partner’s QR code or entered a pass code in the app and got 30 days of Plus.</span></li>
       <li><strong>Support and report</strong><span>I handled enrollment, access and billing questions, tracked activation and usage, and reconciled payouts.</span></li>
@@ -95,7 +97,7 @@ const access = [
   <section class="case-body case-split" aria-labelledby="reporting">
     <div>
       <h2 id="reporting">Money and reporting</h2>
-      <p>I used reports to follow enrollment and usage for each partner and to compare subscription activity with what Stripe paid out. When settlement totals didn’t match, I traced the gap to payout timing, fees and an overlapping subscription.</p>
+      <p>I used Excel and SQL to track enrollment and usage for each partner and to compare subscription activity with what Stripe paid out. When settlement totals didn’t match, I traced the gap to payout timing, fees and an overlapping subscription.</p>
       <p>The backend could generate a welcome packet and a monthly usage report from each partner’s configuration. Sending them automatically was still unfinished in the July 2026 code.</p>
     </div>
     <aside class="case-summary" aria-label="Related study">
