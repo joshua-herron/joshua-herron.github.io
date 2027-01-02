@@ -1,6 +1,8 @@
 # Joshua Herron · portfolio site
 
-Source for my portfolio: four case studies, experience and three runnable code samples. It's a static Astro site deployed to GitHub Pages by the workflow in `.github/workflows/deploy.yml`.
+[My portfolio](https://joshua-herron.github.io/) covers client account management, partner onboarding, technical implementation and business operations. The case studies describe my professional work. Three separate demonstrations use fictional data to explore decisions about access, website migration and onboarding.
+
+The site uses Astro to build static pages. GitHub Actions checks the build and publishes it to GitHub Pages through `.github/workflows/deploy.yml`.
 
 ## Run locally
 

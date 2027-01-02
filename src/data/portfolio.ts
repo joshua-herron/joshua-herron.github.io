@@ -19,12 +19,12 @@ export const work = [
     organization: "Skincentric",
     shortName: "Skincentric",
     title: "Building and running a SaaS partner program",
-    shortTitle: "B2B Sales & SaaS Implementation",
+    shortTitle: "Partner Success & SaaS Implementation",
     type: "Student-led startup",
     dates: "June 2023 – September 2026",
-    role: "Founder, partner sales, engineering and operations",
+    role: "Partner operations and product development",
     stack: "Flutter · Firebase · Node.js · Stripe",
-    description: "I signed salons and skincare businesses to monthly plans, helped their staff get started and handled billing and support. I also built the iOS app, backend and partner reporting.",
+    description: "I onboarded three business partners and checked in weekly to see whether their plans still fit. I also built the app, billing and reporting tools behind the program.",
   },
   {
     slug: "website-migration",
@@ -70,20 +70,20 @@ export type Work = (typeof work)[number];
 
 export const repositories = [
   {
-    id: "migration",
-    name: "migration-readiness-checks",
-    title: "Migration readiness checks",
-    language: "JavaScript · Node.js",
-    related: "website-migration",
-    summary: "Checks that visitors can still reach the right pages after a move. It flags broken redirects, missing pages, stale sitemap entries and old links without a destination.",
-  },
-  {
     id: "partner",
     name: "partner-onboarding-workflow",
     title: "Partner onboarding workflow",
     language: "JavaScript · Node.js",
     related: "skincentric",
     summary: "Checks which plan a customer can use when a paid subscription and a partner pass overlap. The monthly report counts each member once.",
+  },
+  {
+    id: "migration",
+    name: "migration-readiness-checks",
+    title: "Migration readiness checks",
+    language: "JavaScript · Node.js",
+    related: "website-migration",
+    summary: "Checks that visitors can still reach the right pages after a move. It flags broken redirects, missing pages, stale sitemap entries and old links without a destination.",
   },
   {
     id: "cohort",
